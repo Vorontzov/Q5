@@ -1,0 +1,71 @@
+/* Chord Display Component Styles */
+.chord-display {
+    padding: 20px;
+    background: linear-gradient(135deg, #f0f4ff, #faf0ff);
+    border-radius: 10px;
+    margin: 20px 0;
+    border: 2px solid #e5e7eb;
+    text-align: center;
+    min-height: 60px;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: flex-start;
+    transition: all 0.3s ease;
+}
+
+.chord-display.empty {
+    background: #f8f9fa;
+    border-style: dashed;
+    color: #9ca3af;
+    font-style: italic;
+}
+
+.chord-display.filled {
+    background: linear-gradient(135deg, #f0f4ff, #faf0ff);
+    border-color: var(--primary);
+    color: var(--primary);
+}
+
+.chord-display .chord-name {
+    font-size: 2em;
+    font-weight: bold;
+    font-family: 'Courier New', monospace;
+    color: var(--primary);
+    text-shadow: 0 2px 4px rgba(102, 126, 234, 0.1);
+    margin-bottom: 0;
+}
+
+.chord-display .chord-details,
+.chord-display .chord-notes {
+    margin-top: 16px;
+    font-size: 0.9em;
+    color: #6b7280;
+    line-height: 1.4;
+}
+
+.chord-display .chord-notes {
+    font-family: 'Courier New', monospace;
+    background: rgba(102, 126, 234, 0.1);
+    padding: 8px 12px;
+    border-radius: 6px;
+    border: 1px solid rgba(102, 126, 234, 0.2);
+}
+
+.chord-display .add-chord-btn {
+    padding: 8px 16px;
+    background: var(--primary);
+    color: white;
+    border: none;
+    border-radius: 6px;
+    cursor: pointer;
+    font-weight: 600;
+    transition: all 0.2s;
+    margin-top: 10px;
+}
+
+.chord-display .add-chord-btn:hover {
+    background: var(--secondary);
+    transform: translateY(-2px);
+    box-shadow: 0 4px 10px rgba(102, 126, 234, 0.3);
+}

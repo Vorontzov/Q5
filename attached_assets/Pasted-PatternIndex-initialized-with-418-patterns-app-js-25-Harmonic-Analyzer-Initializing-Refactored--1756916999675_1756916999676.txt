@@ -1,0 +1,119 @@
+PatternIndex initialized with 418 patterns
+app.js:25 🎵 Harmonic Analyzer - Initializing Refactored Architecture...
+app.js:79 🔧 Initializing core systems...
+app.js:89 ✓ Core systems initialized
+app.js:94 📦 Registering services...
+app.js:103 ✓ Services registered
+app.js:108 🧩 Registering modules...
+app.js:188 ✓ Modules registered
+app.js:193 💾 Initializing application state...
+app.js:226 ✓ Application state initialized
+app.js:231 🎧 Setting up global event handlers...
+app.js:261 ✓ Global event handlers set up
+app.js:266 🎨 Initializing UI compatibility layer...
+app.js:71 ❌ Failed to initialize Harmonic Analyzer: TypeError: serviceConfig.serviceClass is not a constructor
+    at DependencyInjector.resolve (dependency-injector.js:105:32)
+    at HarmonicAnalyzerApp.initializeUICompatibility (app.js:269:42)
+    at HarmonicAnalyzerApp.initialize (app.js:44:24)
+initialize @ app.js:71Understand this error
+pattern-browser.js:420 Pattern suggestions div not found
+updatePatternSuggestions @ pattern-browser.js:420Understand this warning
+diagnostic-panel.js:221 Harmonic Style Analyzer loaded - Professional Audio Edition
+diagnostic-panel.js:221 Audio System: WebAudioFont + AudioWorklet
+diagnostic-panel.js:221 Modules loaded: Object
+diagnostic-panel.js:221 Pattern Database Stats: Object
+diagnostic-panel.js:221 Page fully loaded, initializing audio system...
+diagnostic-panel.js:221 ✓ AudioEngine class found
+diagnostic-panel.js:221 ✓ AudioUI class found
+diagnostic-panel.js:221 Loading WebAudioFont player...
+diagnostic-panel.js:221 WebAudioFont Engine v3.0.04 GPL3
+diagnostic-panel.js:221 ✓ WebAudioFont player loaded successfully
+diagnostic-panel.js:221 AudioUI: Initializing...
+diagnostic-panel.js:221 AudioUI: Ready
+diagnostic-panel.js:221 ✓ Professional Audio UI created successfully
+diagnostic-panel.js:221 ✓ Audio module found in DOM
+diagnostic-panel.js:221 ✓ Hooked into sequence updates
+diagnostic-panel.js:221 ✓ Hooked into sequence generation
+diagnostic-panel.js:221 ✓ Updated audio UI with current sequence
+diagnostic-panel.js:221 ✓ Audio system initialization complete!
+(index):1 Unchecked runtime.lastError: The message port closed before a response was received.Understand this error
+diagnostic-panel.js:221 load _tone_0190_JCLive_sf2_file
+diagnostic-panel.js:221 AudioEngine: Loaded instrument: Church Organ
+diagnostic-panel.js:221 Initializing audio engine...
+diagnostic-panel.js:221 WebAudioFont player created
+diagnostic-panel.js:221 AudioEngine: Core initialized with full effects suite
+diagnostic-panel.js:221 AudioEngine: Re-applying selected preset for instrument: 0190_JCLive_sf2_file
+diagnostic-panel.js:221 AudioEngine: Re-applied selected instrument to new audio context
+diagnostic-panel.js:221 AudioEngine: Fully initialized
+diagnostic-panel.js:221 Playing sequence with: WebAudioFont
+diagnostic-panel.js:221 empty buffer  {midi: 19, originalPitch: 5400, keyRangeLow: 52, keyRangeHigh: 60, loopStart: 37376, …}
+diagnostic-panel.js:221 empty buffer  {midi: 19, originalPitch: 6600, keyRangeLow: 61, keyRangeHigh: 68, loopStart: 45802, …}
+diagnostic-panel.js:221 empty buffer  {midi: 19, originalPitch: 6600, keyRangeLow: 61, keyRangeHigh: 68, loopStart: 45802, …}
+diagnostic-panel.js:221 empty buffer  {midi: 19, originalPitch: 7500, keyRangeLow: 69, keyRangeHigh: 76, loopStart: 20192, …}
+diagnostic-panel.js:221 empty buffer  {midi: 19, originalPitch: 5400, keyRangeLow: 52, keyRangeHigh: 60, loopStart: 37376, …}
+diagnostic-panel.js:221 empty buffer  {midi: 19, originalPitch: 5400, keyRangeLow: 52, keyRangeHigh: 60, loopStart: 37376, …}
+diagnostic-panel.js:221 empty buffer  {midi: 19, originalPitch: 6600, keyRangeLow: 61, keyRangeHigh: 68, loopStart: 45802, …}
+diagnostic-panel.js:221 empty buffer  {midi: 19, originalPitch: 6600, keyRangeLow: 61, keyRangeHigh: 68, loopStart: 45802, …}
+diagnostic-panel.js:221 empty buffer  {midi: 19, originalPitch: 5400, keyRangeLow: 52, keyRangeHigh: 60, loopStart: 37376, …}
+diagnostic-panel.js:221 empty buffer  {midi: 19, originalPitch: 6600, keyRangeLow: 61, keyRangeHigh: 68, loopStart: 45802, …}
+diagnostic-panel.js:221 empty buffer  {midi: 19, originalPitch: 6600, keyRangeLow: 61, keyRangeHigh: 68, loopStart: 45802, …}
+diagnostic-panel.js:221 empty buffer  {midi: 19, originalPitch: 7500, keyRangeLow: 69, keyRangeHigh: 76, loopStart: 20192, …}
+diagnostic-panel.js:221 empty buffer  {midi: 19, originalPitch: 6600, keyRangeLow: 61, keyRangeHigh: 68, loopStart: 45802, …}
+diagnostic-panel.js:221 empty buffer  {midi: 19, originalPitch: 5400, keyRangeLow: 52, keyRangeHigh: 60, loopStart: 37376, …}
+diagnostic-panel.js:221 empty buffer  {midi: 19, originalPitch: 7500, keyRangeLow: 69, keyRangeHigh: 76, loopStart: 20192, …}
+diagnostic-panel.js:221 empty buffer  {midi: 19, originalPitch: 7500, keyRangeLow: 69, keyRangeHigh: 76, loopStart: 20192, …}
+diagnostic-panel.js:221 empty buffer  {midi: 19, originalPitch: 6600, keyRangeLow: 61, keyRangeHigh: 68, loopStart: 45802, …}
+diagnostic-panel.js:221 empty buffer  {midi: 19, originalPitch: 5400, keyRangeLow: 52, keyRangeHigh: 60, loopStart: 37376, …}
+diagnostic-panel.js:221 empty buffer  {midi: 19, originalPitch: 7500, keyRangeLow: 69, keyRangeHigh: 76, loopStart: 20192, …}
+diagnostic-panel.js:221 empty buffer  {midi: 19, originalPitch: 7500, keyRangeLow: 69, keyRangeHigh: 76, loopStart: 20192, …}
+diagnostic-panel.js:221 empty buffer  {midi: 19, originalPitch: 6600, keyRangeLow: 61, keyRangeHigh: 68, loopStart: 45802, …}
+diagnostic-panel.js:221 empty buffer  {midi: 19, originalPitch: 5400, keyRangeLow: 52, keyRangeHigh: 60, loopStart: 37376, …}
+diagnostic-panel.js:221 empty buffer  {midi: 19, originalPitch: 7500, keyRangeLow: 69, keyRangeHigh: 76, loopStart: 20192, …}
+diagnostic-panel.js:221 empty buffer  {midi: 19, originalPitch: 7800, keyRangeLow: 77, keyRangeHigh: 81, loopStart: 39916, …}
+diagnostic-panel.js:221 empty buffer  {midi: 19, originalPitch: 5400, keyRangeLow: 52, keyRangeHigh: 60, loopStart: 37376, …}
+diagnostic-panel.js:221 empty buffer  {midi: 19, originalPitch: 6600, keyRangeLow: 61, keyRangeHigh: 68, loopStart: 45802, …}
+diagnostic-panel.js:221 empty buffer  {midi: 19, originalPitch: 6600, keyRangeLow: 61, keyRangeHigh: 68, loopStart: 45802, …}
+diagnostic-panel.js:221 empty buffer  {midi: 19, originalPitch: 7500, keyRangeLow: 69, keyRangeHigh: 76, loopStart: 20192, …}
+diagnostic-panel.js:221 empty buffer  {midi: 19, originalPitch: 6600, keyRangeLow: 61, keyRangeHigh: 68, loopStart: 45802, …}
+diagnostic-panel.js:221 empty buffer  {midi: 19, originalPitch: 5400, keyRangeLow: 52, keyRangeHigh: 60, loopStart: 37376, …}
+diagnostic-panel.js:221 empty buffer  {midi: 19, originalPitch: 7500, keyRangeLow: 69, keyRangeHigh: 76, loopStart: 20192, …}
+diagnostic-panel.js:221 empty buffer  {midi: 19, originalPitch: 7500, keyRangeLow: 69, keyRangeHigh: 76, loopStart: 20192, …}
+diagnostic-panel.js:221 empty buffer  {midi: 19, originalPitch: 7500, keyRangeLow: 69, keyRangeHigh: 76, loopStart: 20192, …}
+diagnostic-panel.js:221 empty buffer  {midi: 19, originalPitch: 6600, keyRangeLow: 61, keyRangeHigh: 68, loopStart: 45802, …}
+diagnostic-panel.js:221 empty buffer  {midi: 19, originalPitch: 7800, keyRangeLow: 77, keyRangeHigh: 81, loopStart: 39916, …}
+diagnostic-panel.js:221 empty buffer  {midi: 19, originalPitch: 7500, keyRangeLow: 69, keyRangeHigh: 76, loopStart: 20192, …}
+diagnostic-panel.js:221 empty buffer  {midi: 19, originalPitch: 7500, keyRangeLow: 69, keyRangeHigh: 76, loopStart: 20192, …}
+diagnostic-panel.js:221 empty buffer  {midi: 19, originalPitch: 6600, keyRangeLow: 61, keyRangeHigh: 68, loopStart: 45802, …}
+diagnostic-panel.js:221 empty buffer  {midi: 19, originalPitch: 7800, keyRangeLow: 77, keyRangeHigh: 81, loopStart: 39916, …}
+diagnostic-panel.js:221 empty buffer  {midi: 19, originalPitch: 6600, keyRangeLow: 61, keyRangeHigh: 68, loopStart: 45802, …}
+diagnostic-panel.js:221 empty buffer  {midi: 19, originalPitch: 6600, keyRangeLow: 61, keyRangeHigh: 68, loopStart: 45802, …}
+diagnostic-panel.js:221 empty buffer  {midi: 19, originalPitch: 6600, keyRangeLow: 61, keyRangeHigh: 68, loopStart: 45802, …}
+diagnostic-panel.js:221 empty buffer  {midi: 19, originalPitch: 7500, keyRangeLow: 69, keyRangeHigh: 76, loopStart: 20192, …}
+diagnostic-panel.js:221 empty buffer  {midi: 19, originalPitch: 6600, keyRangeLow: 61, keyRangeHigh: 68, loopStart: 45802, …}
+diagnostic-panel.js:221 empty buffer  {midi: 19, originalPitch: 6600, keyRangeLow: 61, keyRangeHigh: 68, loopStart: 45802, …}
+diagnostic-panel.js:221 empty buffer  {midi: 19, originalPitch: 6600, keyRangeLow: 61, keyRangeHigh: 68, loopStart: 45802, …}
+diagnostic-panel.js:221 empty buffer  {midi: 19, originalPitch: 7500, keyRangeLow: 69, keyRangeHigh: 76, loopStart: 20192, …}
+diagnostic-panel.js:221 empty buffer  {midi: 19, originalPitch: 6600, keyRangeLow: 61, keyRangeHigh: 68, loopStart: 45802, …}
+diagnostic-panel.js:221 empty buffer  {midi: 19, originalPitch: 5400, keyRangeLow: 52, keyRangeHigh: 60, loopStart: 37376, …}
+diagnostic-panel.js:221 empty buffer  {midi: 19, originalPitch: 6600, keyRangeLow: 61, keyRangeHigh: 68, loopStart: 45802, …}
+diagnostic-panel.js:221 empty buffer  {midi: 19, originalPitch: 6600, keyRangeLow: 61, keyRangeHigh: 68, loopStart: 45802, …}
+diagnostic-panel.js:221 empty buffer  {midi: 19, originalPitch: 5400, keyRangeLow: 52, keyRangeHigh: 60, loopStart: 37376, …}
+diagnostic-panel.js:221 empty buffer  {midi: 19, originalPitch: 5400, keyRangeLow: 52, keyRangeHigh: 60, loopStart: 37376, …}
+diagnostic-panel.js:221 empty buffer  {midi: 19, originalPitch: 5400, keyRangeLow: 52, keyRangeHigh: 60, loopStart: 37376, …}
+diagnostic-panel.js:221 empty buffer  {midi: 19, originalPitch: 6600, keyRangeLow: 61, keyRangeHigh: 68, loopStart: 45802, …}
+diagnostic-panel.js:221 empty buffer  {midi: 19, originalPitch: 5400, keyRangeLow: 52, keyRangeHigh: 60, loopStart: 37376, …}
+diagnostic-panel.js:221 empty buffer  {midi: 19, originalPitch: 5400, keyRangeLow: 52, keyRangeHigh: 60, loopStart: 37376, …}
+diagnostic-panel.js:221 empty buffer  {midi: 19, originalPitch: 6600, keyRangeLow: 61, keyRangeHigh: 68, loopStart: 45802, …}
+diagnostic-panel.js:221 empty buffer  {midi: 19, originalPitch: 6600, keyRangeLow: 61, keyRangeHigh: 68, loopStart: 45802, …}
+diagnostic-panel.js:221 empty buffer  {midi: 19, originalPitch: 5400, keyRangeLow: 52, keyRangeHigh: 60, loopStart: 37376, …}
+diagnostic-panel.js:221 empty buffer  {midi: 19, originalPitch: 6600, keyRangeLow: 61, keyRangeHigh: 68, loopStart: 45802, …}
+diagnostic-panel.js:221 empty buffer  {midi: 19, originalPitch: 5400, keyRangeLow: 52, keyRangeHigh: 60, loopStart: 37376, …}
+diagnostic-panel.js:221 empty buffer  {midi: 19, originalPitch: 7500, keyRangeLow: 69, keyRangeHigh: 76, loopStart: 20192, …}
+diagnostic-panel.js:221 empty buffer  {midi: 19, originalPitch: 6600, keyRangeLow: 61, keyRangeHigh: 68, loopStart: 45802, …}
+diagnostic-panel.js:221 load _tone_0250_JCLive_sf2_file
+diagnostic-panel.js:221 load _tone_0610_JCLive_sf2_file
+diagnostic-panel.js:221 load _tone_0480_JCLive_sf2_file
+diagnostic-panel.js:221 load _tone_0000_JCLive_sf2_file
+inject.bundle.js:107 WebSocket connection to 'ws://localhost:8098/' failed: 
+e @ inject.bundle.js:107Understand this error
+diagnostic-panel.js:221 Stopping playback

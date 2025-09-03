@@ -1,0 +1,51 @@
+/* Responsive Layout Styles */
+@media (max-width: 768px) {
+    body {
+        padding: 10px;
+    }
+    
+    .container {
+        max-width: 100%;
+    }
+    
+    header {
+        padding: 20px;
+    }
+    
+    h1 {
+        font-size: 2em;
+    }
+    
+    .module {
+        padding: 15px;
+    }
+    
+    .duration-timeline {
+        padding: 10px;
+    }
+    
+    .duration-block {
+        min-width: 60px;
+        padding: 8px;
+    }
+    
+    .control-row {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 10px;
+    }
+    
+    .form-group.inline {
+        flex-direction: column;
+        align-items: stretch;
+    }
+    
+    .checkbox-group {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    .analysis-grid {
+        grid-template-columns: 1fr;
+    }
+}

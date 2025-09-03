@@ -1,0 +1,39 @@
+PatternIndex initialized with 463 patterns
+app.js:40 🎵 Harmonic Analyzer - Initializing Refactored Architecture...
+logger.js:56 [21:51:10.343+2ms] INFO [HarmonicAnalyzer] 🔧 Initializing core systems...
+logger.js:56 [21:51:10.343+2ms] INFO [HarmonicAnalyzer] ✓ Core systems initialized
+app.js:117 📦 Registering services...
+app.js:86 ❌ Failed to initialize Harmonic Analyzer: TypeError: di.factory is not a function
+    at HarmonicAnalyzerApp.registerServices (app.js:130:12)
+    at HarmonicAnalyzerApp.initialize (app.js:47:18)
+initialize @ app.js:86Understand this error
+ui-controls.js:228 🔧 Attaching legacy UI control event listeners...
+ui-controls.js:236 ✓ chordType event listener attached
+ui-controls.js:240 ✓ chordQuality event listener attached
+ui-controls.js:249 ✓ polyLowerType event listener attached
+ui-controls.js:253 ✓ polyLowerQuality event listener attached
+ui-controls.js:262 ✓ polyUpperType event listener attached
+ui-controls.js:266 ✓ polyUpperQuality event listener attached
+ui-controls.js:273 ✓ useSlashBass event listener attached
+ui-controls.js:276 ✅ Legacy UI Controls event listeners attached successfully
+pattern-browser.js:500 Pattern suggestions div not found
+updatePatternSuggestions @ pattern-browser.js:500Understand this warning
+diagnostic-panel.js:221 Harmonic Style Analyzer loaded - Professional Audio Edition
+diagnostic-panel.js:221 Audio System: WebAudioFont + AudioWorklet
+diagnostic-panel.js:221 Modules loaded: Object
+diagnostic-panel.js:221 Pattern Database Stats: Object
+diagnostic-panel.js:221 Page fully loaded, initializing audio system...
+diagnostic-panel.js:221 ✓ AudioEngine class found
+diagnostic-panel.js:221 ✓ AudioUI class found
+diagnostic-panel.js:221 Loading WebAudioFont player...
+diagnostic-panel.js:221 WebAudioFont Engine v3.0.04 GPL3
+diagnostic-panel.js:221 ✓ WebAudioFont player loaded successfully
+diagnostic-panel.js:221 AudioUI: Initializing...
+diagnostic-panel.js:221 AudioUI: Ready
+diagnostic-panel.js:221 ✓ Professional Audio UI created successfully
+diagnostic-panel.js:221 ✓ Audio module found in DOM
+diagnostic-panel.js:221 ✓ Hooked into sequence updates
+diagnostic-panel.js:221 ✓ Hooked into sequence generation
+diagnostic-panel.js:221 ✓ Updated audio UI with current sequence
+diagnostic-panel.js:221 ✓ Audio system initialization complete!
+(index):1 Unchecked runtime.lastError: The message port closed before a response was received.

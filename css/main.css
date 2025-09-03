@@ -1,0 +1,27 @@
+/* Main CSS Orchestrator - Imports all modular CSS */
+
+/* Base Styles */
+@import url('./base/variables.css');
+@import url('./base/reset.css');
+@import url('./base/typography.css');
+
+/* Component Styles */
+@import url('./components/buttons.css');
+@import url('./components/forms.css');
+@import url('./components/modules.css');
+@import url('./components/animations.css');
+@import url('./components/chord-builder.css');
+@import url('./components/chord-display.css');
+@import url('./components/generated-sequences.css');
+@import url('./components/tabs.css');
+@import url('./components/drag-drop.css');
+@import url('./components/audio-advanced.css');
+@import url('./components/pattern-browser.css');
+@import url('./components/utility.css');
+
+/* Layout Styles */
+@import url('./layouts/header.css');
+@import url('./layouts/chord-sequence.css');
+@import url('./layouts/audio-controls.css');
+@import url('./layouts/analysis.css');
+@import url('./layouts/responsive.css');

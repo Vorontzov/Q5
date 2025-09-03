@@ -1,0 +1,92 @@
+/* Audio Controls Layout Styles */
+.audio-controls {
+    padding: 20px;
+    background: #f8f9fa;
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.playback-section, .export-section {
+    margin-bottom: 20px;
+}
+
+.control-row {
+    display: flex;
+    gap: 15px;
+    margin: 15px 0;
+    align-items: center;
+    flex-wrap: wrap;
+}
+
+.form-group.inline {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin: 0;
+}
+
+.form-group.inline label {
+    margin: 0;
+    white-space: nowrap;
+}
+
+.form-group.inline input,
+.form-group.inline select {
+    width: auto;
+    min-width: 120px;
+}
+
+.duration-editor {
+    padding: 20px;
+    background: white;
+    border-radius: 10px;
+    border: 2px solid #e5e7eb;
+    margin-bottom: 20px;
+}
+
+.duration-timeline {
+    display: flex;
+    gap: 10px;
+    padding: 20px;
+    background: #f8f9fa;
+    border-radius: 8px;
+    overflow-x: auto;
+    margin: 15px 0;
+    min-height: 120px;
+    align-items: center;
+}
+
+.duration-block {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-width: 80px;
+    padding: 10px;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: white;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: all 0.2s;
+    position: relative;
+}
+
+.duration-block:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+}
+
+.duration-block.selected {
+    box-shadow: 0 0 0 3px rgba(255, 255, 255, 0.5), 0 5px 20px rgba(102, 126, 234, 0.6);
+    transform: scale(1.1);
+}
+
+.duration-block.playing {
+    animation: pulse 0.5s ease-in-out;
+    background: linear-gradient(135deg, var(--success), #00ff00);
+}
+
+@keyframes pulse {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.1); }
+    100% { transform: scale(1); }
+}

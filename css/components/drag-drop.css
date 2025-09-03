@@ -1,0 +1,89 @@
+/* Drag and Drop Component Styles */
+.chord-tag:hover {
+    transform: scale(1.05);
+    box-shadow: 0 4px 10px rgba(102, 126, 234, 0.3);
+}
+
+.chord-tag:active {
+    transform: scale(0.98);
+}
+
+.chord-tag.dragging {
+    position: absolute;
+    z-index: 1000;
+    cursor: grabbing;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.3);
+    transition: none;
+}
+
+.chord-tag .remove {
+    margin-left: 8px;
+    cursor: pointer;
+    display: inline-block;
+    width: 16px;
+    height: 16px;
+    line-height: 14px;
+    text-align: center;
+    border-radius: 50%;
+    background: rgba(255,255,255,0.3);
+    font-size: 12px;
+    font-weight: bold;
+}
+
+.chord-tag .remove:hover {
+    background: rgba(255,255,255,0.5);
+    color: var(--danger);
+}
+
+.placeholder {
+    background: var(--success);
+    opacity: 0;
+    border-radius: 20px;
+    animation: placeholderSlide 0.35s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+    will-change: opacity, transform;
+}
+
+.hover-dropzone {
+    padding: 8px 16px;
+    min-width: 50px;
+    height: 36px;
+    background: var(--success);
+    opacity: 0;
+    border-radius: 20px;
+    cursor: pointer;
+    z-index: 2;
+    box-sizing: border-box;
+    pointer-events: none;
+    transform: scale(0.8);
+    transition: all 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+    will-change: opacity, transform;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.hover-dropzone.visible {
+    opacity: 0.25;
+    pointer-events: auto;
+    transform: scale(1);
+}
+
+.hover-dropzone.active {
+    opacity: 0.4;
+    background: #059669;
+    pointer-events: auto;
+    transform: scale(1);
+}
+
+.hover-dropzone.active::after {
+    content: '+';
+    color: white;
+    font-size: 18px;
+    font-weight: bold;
+}
+
+.hover-dropzone.removing {
+    opacity: 0;
+    transform: scale(0.8);
+    transition: all 0.3s cubic-bezier(0.4, 0, 1, 1);
+}

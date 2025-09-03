@@ -1,0 +1,105 @@
+/* Advanced Audio Component Styles */
+.duration-block .chord-label {
+    font-weight: 600;
+    font-size: 0.9em;
+    margin-bottom: 10px;
+    font-family: 'Courier New', monospace;
+}
+
+.duration-block .duration-value {
+    font-size: 1.2em;
+    font-weight: bold;
+    margin: 5px 0;
+}
+
+.duration-block .duration-controls {
+    display: flex;
+    gap: 5px;
+    margin-top: 5px;
+}
+
+.duration-btn {
+    width: 25px;
+    height: 25px;
+    border: 2px solid white;
+    background: rgba(255, 255, 255, 0.2);
+    color: white;
+    border-radius: 4px;
+    cursor: pointer;
+    font-weight: bold;
+    transition: all 0.2s;
+}
+
+.duration-btn:hover {
+    background: rgba(255, 255, 255, 0.4);
+}
+
+.duration-controls {
+    margin-top: 15px;
+    display: flex;
+    gap: 10px;
+}
+
+.substitution-preview {
+    padding: 20px;
+    background: linear-gradient(135deg, #f0f4ff, #faf0ff);
+    border-radius: 10px;
+    margin-bottom: 20px;
+}
+
+.substitution-options {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 10px;
+    margin-top: 15px;
+}
+
+.substitution-option {
+    padding: 10px;
+    background: white;
+    border: 2px solid var(--primary);
+    border-radius: 8px;
+    cursor: pointer;
+    text-align: center;
+    transition: all 0.2s;
+}
+
+.substitution-option:hover {
+    background: var(--primary);
+    color: white;
+    transform: scale(1.05);
+}
+
+.substitution-option .chord-name {
+    font-weight: 600;
+    font-size: 1.1em;
+}
+
+.substitution-option .chord-function {
+    font-size: 0.8em;
+    color: #6b7280;
+    margin-top: 5px;
+}
+
+.playback-visualizer {
+    padding: 20px;
+    background: linear-gradient(135deg, #1a1a1a, #2a2a2a);
+    border-radius: 10px;
+    margin: 20px 0;
+    color: white;
+}
+
+.visualizer-bars {
+    display: flex;
+    justify-content: center;
+    align-items: end;
+    height: 60px;
+    gap: 3px;
+}
+
+.visualizer-bar {
+    width: 4px;
+    background: linear-gradient(to top, var(--primary), var(--secondary));
+    border-radius: 2px;
+    transition: height 0.1s ease;
+}

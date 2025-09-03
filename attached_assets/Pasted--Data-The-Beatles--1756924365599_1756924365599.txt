@@ -1,0 +1,64 @@
+/* ==========================================================================
+   Data: The Beatles Songwriting Patterns
+   ========================================================================== */
+
+/**
+ * This database contains chord progressions and harmonic techniques prominently
+ * used by The Beatles, as documented in "Songwriting Secrets of The Beatles, Concise."
+ * The patterns are organized by musical concept based on the book's chapters.
+ */
+export const theBeatlesPatterns = {
+  dominantHarmony: [
+    { name: "Perfect Cadence", pattern: ["V", "I"], category: "beatles", style: "cadence" },
+    { name: "Simple Tonic-Dominant Cycle", pattern: ["I", "V", "I"], category: "beatles", style: "fundamental" },
+    { name: "Imperfect Cadence (Ending on V)", pattern: ["I", "V"], category: "beatles", style: "cadence" },
+    { name: "Dominant 7th Cadence", pattern: ["V7", "I"], category: "beatles", style: "cadence" },
+    { name: "Strong Opening Gambit", pattern: ["I", "V"], category: "beatles", style: "fundamental" },
+    { name: "Suspended Dominant Cadence", pattern: ["Vsus4", "V", "I"], category: "beatles", style: "cadence" },
+    { name: "Modulation via New Dominant", pattern: ["V/V", "V"], category: "beatles", style: "modulation" }
+  ],
+
+  bluesAndThreeChordRock: [
+    { name: "The Three-Chord Trick", pattern: ["I", "IV", "V", "IV", "I"], category: "beatles", style: "blues-rock" },
+    { name: "12-Bar Blues", pattern: ["I", "I", "I", "I", "IV", "IV", "I", "I", "V", "IV", "I", "I"], category: "beatles", style: "blues-rock" },
+    { name: "8-Bar Blues", pattern: ["I", "V", "I", "IV", "I", "V", "I", "V"], category: "beatles", style: "blues-rock" },
+    { name: "Plagal Cadence (Amen)", pattern: ["IV", "I"], category: "beatles", style: "cadence" }
+  ],
+
+  minorPopProgressions: [
+    { name: "Doo-Wop / '50s Progression", pattern: ["I", "vi", "IV", "V"], category: "beatles", style: "pop" },
+    { name: "Circle Progression", pattern: ["I", "vi", "ii", "V"], category: "beatles", style: "pop" },
+    { name: "Minor Key Three-Chord Trick", pattern: ["i", "iv", "V", "i"], category: "beatles", style: "minor" },
+    { name: "Aeolian Modal Loop", pattern: ["i", "VII", "VI", "VII"], category: "beatles", style: "modal" }
+  ],
+
+  secondaryDominants: [
+    { name: "V of V (Dominant of the Dominant)", pattern: ["II7", "V"], category: "beatles", style: "secondary-dominant" },
+    { name: "V of vi (Dominant of Relative Minor)", pattern: ["III7", "vi"], category: "beatles", style: "secondary-dominant" },
+    { name: "V of ii (Dominant of the Supertonic)", pattern: ["VI7", "ii"], category: "beatles", style: "secondary-dominant" },
+    { name: "Supercharged Circle Progression", pattern: ["I", "III7", "vi", "II7", "V", "I"], category: "beatles", style: "secondary-dominant" }
+  ],
+
+  modalInterchangeAndBorrowing: [
+    { name: "Aeolian Cadence", pattern: ["bVI", "V"], category: "beatles", style: "modal-cadence" },
+    { name: "Borrowed Minor Subdominant", pattern: ["I", "iv"], category: "beatles", style: "borrowed-chord" },
+    { name: "Borrowed Flat Six", pattern: ["I", "bVI"], category: "beatles", style: "borrowed-chord" },
+    { name: "Borrowed Flat Seven (Rock Cadence)", pattern: ["I", "bVII"], category: "beatles", style: "borrowed-chord" },
+    { name: "Modal Back-Cycle", pattern: ["I", "bVI", "bVII", "I"], category: "beatles", style: "modal" }
+  ],
+
+  modalHarmony: [
+    { name: "Mixolydian Progression", pattern: ["I", "bVII", "IV"], category: "beatles", style: "modal" },
+    { name: "Aeolian Descending Progression", pattern: ["i", "bVII", "bVI", "V"], category: "beatles", style: "modal" }
+  ],
+
+  advancedHarmonicDevices: [
+    { name: "Descending Bass via Inversion", pattern: ["I", "V6", "IV", "I"], category: "beatles", style: "bassline" },
+    { name: "Chromatic Descending Bassline", pattern: ["I", "Imaj7", "I7", "IV"], category: "beatles", style: "bassline" },
+    { name: "Augmented Dominant Cadence", pattern: ["Vaug", "I"], category: "beatles", style: "cadence" },
+    { name: "Augmented Tonic Pivot", pattern: ["I", "Iaug", "IV"], category: "beatles", style: "chromatic" },
+    { name: "Diminished Passing Chord", pattern: ["I", "I°", "ii"], category: "beatles", style: "chromatic" },
+    { name: "Tritone Substitution", pattern: ["bII7", "I"], category: "beatles", style: "jazz-device" },
+    { name: "Backdoor Cadence", pattern: ["iv", "bVII", "I"], category: "beatles", style: "cadence" }
+  ]
+};

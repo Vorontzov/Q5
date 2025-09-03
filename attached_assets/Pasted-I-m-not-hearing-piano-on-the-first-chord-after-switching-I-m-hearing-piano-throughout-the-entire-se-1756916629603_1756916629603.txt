@@ -1,0 +1,100 @@
+I'm not hearing piano on the first chord after switching. I'm hearing piano throughout the entire sequence, even though I reloaded the page, and selected church organ from the very beginning. Please ask yourself: Why is the app ignoring direct user input first time, and needs the playback to start in order for the user to stop it and press the chosen instrument again? What does this behavior tell you? 
+ChatGPT said:
+Thought for 22s
+Thought for 24s
+Thought for 13s
+Thought for 12s
+
+You’re absolutely right to push on the “why.” The behavior—your first instrument click being ignored until you start/stop playback—strongly suggests the app overwrites your selection during audio initialization.
+
+Root cause
+
+In AudioEngine.initAudio(), the code always loads the default piano right after creating the AudioContext/player:
+
+await this.loadInstrument('0000_JCLive_sf2_file');  // <-- overwrote your selection
+this.preloadDefaultInstruments();
+
+
+So when you click Church Organ before playback, your selection does set selectedPreset/currentInstrument, but as soon as you hit Play and initAudio() runs, it force-loads the piano again and wipes out your choice. That’s why only after stopping and clicking again (when the player is already initialized) your selection sticks.
+
+The fix (honor the user’s selection)
+
+I changed initAudio() so it doesn’t force-load the piano if you already selected something. Instead:
+
+If there’s no selected preset yet, load currentInstrument (which is your new choice if you clicked first; falls back to the default otherwise).
+
+If there is a selected preset already (you clicked before playback), re-apply it to the newly created player/context.
+
+This makes first-click selection “stick” from the very first playback.
+
+Files to replace
+
+Replace one file:
+
+js/legacy/modules/audio-engine.js
+
+Single file (drop-in):
+audio-engine.patched.v4.js
+(Rename to audio-engine.js and put it in js/legacy/modules/.)
+
+Or unzip the ready-to-go patch (correct path included):
+patch-instrument-switch-v4.zip
+
+Exact change (for your diff)
+
+In initAudio() replace the unconditional piano load with:
+
+if (!this.selectedPreset) {
+  await this.loadInstrument(this.currentInstrument);
+} else if (this.player && this.player.adjustPreset && this.audioContext) {
+  // Re-apply already selected preset to the new player/context
+  this.player.adjustPreset(this.audioContext, this.selectedPreset);
+}
+
+
+Everything else remains the same. The earlier mid-playback switch improvements are still present.
+
+Quick test
+
+Reload page.
+
+Before hitting Play, click Church Organ.
+
+Start playback.
+✅ You should hear Church Organ from the first chord (no second click, no stop/start dance).
+
+If anything still resists, tell me the exact instrument ID you’re clicking (as shown under the card), and I’ll double-check the preset script/variable names for that specific one as well. 
+
+You said:
+You have fixed this. Next bug to work out: Somehow, when I hit "Export WAV" the file being exported plays generic sound rather than chosen one (for example, Church Organ). Can you debug and fix this issue? 
+ChatGPT said:
+Thought for 6s
+
+Great catch — I dug into the export path and found why the WAV didn’t reflect your chosen instrument:
+
+Root cause
+
+The export uses an OfflineAudioContext and was synthesizing everything with a triangle oscillator (generic timbre), ignoring WebAudioFont presets entirely. So no matter what you picked (e.g., Church Organ), the WAV sounded generic.
+
+// old export path (simplified)
+const osc = offlineContext.createOscillator();
+osc.type = 'triangle';
+...
+osc.connect(offlineEffects.input);
+
+Fix
+
+I updated exportAudio() to use the selected WebAudioFont preset when available. We now schedule notes into the OfflineAudioContext with:
+
+this.player.queueWaveTable(
+  offlineContext,
+  offlineEffects.input,
+  this.selectedPreset,
+  currentTime,
+  midi,
+  durationInSeconds,
+  0.5 / midiNotes.length
+);
+
+
+If, for any reason, a preset isn’t available, it gracefully falls back to the triangle synth, preserving export functionality.

@@ -1,0 +1,138 @@
+harmonic-analyzer/
+├── index.html
+├── css/
+│   ├── main.css (orchestrator - imports all modules)
+│   ├── base/
+│   │   ├── reset.css
+│   │   ├── variables.css 
+│   │   └── typography.css
+│   ├── components/
+│   │   ├── buttons.css
+│   │   ├── forms.css
+│   │   ├── modules.css
+│   │   └── animations.css
+│   ├── layouts/
+│   │   ├── header.css
+│   │   ├── chord-sequence.css
+│   │   ├── audio-controls.css
+│   │   ├── analysis.css
+│   │   ├── pattern-browser.css
+│   │   └── responsive.css
+├── js/
+│   ├── app.js 
+│   ├── config/
+│   │   ├── constants.js
+│   │   ├── defaults.js 
+│   │   └── feature-flags.js
+│   │
+│   ├── core/
+│   │   ├── module-loader.js 
+│   │   ├── event-bus.js 
+│   │   ├── state-manager.js 
+│   │   └── dependency-injector.js
+│   │
+│   ├── services/ (business logic layer)
+│   │   ├── chord-sequence-service.js 
+│   │   ├── audio-service.js
+│   │   ├── analysis-service.js
+│   │   └── storage-service.js
+│   │
+│   ├── theory/
+│   │   ├── notes/
+│   │   │   ├── note-mappings.js 
+│   │   │   └── enharmonics.js
+│   │   ├── chords/
+│   │   │   ├── chord-parser.js 
+│   │   │   ├── chord-builder.js 
+│   │   │   ├── chord-identifier.js
+│   │   │   └── chord-equivalence.js
+│   │   ├── intervals/
+│   │   │   ├── interval-calculator.js 
+│   │   │   └── transposition.js 
+│   │   └── scales/
+│   │       └── scale-degrees.js 
+│   │
+│   ├── audio/
+│   │   ├── engine/
+│   │   │   ├── audio-context.js
+│   │   │   ├── instrument-loader.js
+│   │   │   ├── voice-leading.js
+│   │   │   └── playback-scheduler.js
+│   │   ├── effects/
+│   │   │   ├── effects-chain.js
+│   │   │   ├── reverb.js
+│   │   │   ├── delay.js
+│   │   │   ├── chorus.js
+│   │   │   ├── eq.js
+│   │   │   └── compressor.js
+│   │   ├── export/
+│   │   │   └── wav-exporter.js
+│   │   └── presets/
+│   │       ├── instrument-catalog.js
+│   │       └── effect-presets.js
+│   │
+│   ├── analysis/
+│   │   ├── key-detection/
+│   │   │   ├── key-detector.js
+│   │   │   ├── pattern-matcher.js
+│   │   │   └── confidence-scorer.js
+│   │   ├── roman-numerals/
+│   │   │   ├── converter.js
+│   │   │   └── numeral-rules.js
+│   │   ├── patterns/
+│   │   │   ├── pattern-analyzer.js
+│   │   │   ├── similarity-calculator.js
+│   │   │   └── pattern-extractor.js
+│   │   ├── style/
+│   │   │   ├── style-profiler.js
+│   │   │   └── genre-classifier.js
+│   │   └── generation/
+│   │       ├── markov-model.js
+│   │       └── sequence-generator.js
+│   │
+│   ├── ui/
+│   │   ├── components/
+│   │   │   ├── chord-builder/
+│   │   │   │   ├── tertian-builder.js
+│   │   │   │   ├── polychord-builder.js
+│   │   │   │   ├── nontertian-builder.js
+│   │   │   │   └── custom-builder.js
+│   │   │   ├── sequence/
+│   │   │   │   ├── sequence-display.js 
+│   │   │   │   ├── chord-tag.js
+│   │   │   │   └── quick-input.js 
+│   │   │   ├── audio-controls/
+│   │   │   │   ├── playback-controls.js
+│   │   │   │   ├── instrument-selector.js
+│   │   │   │   ├── effects-panel.js
+│   │   │   │   └── duration-editor.js
+│   │   │   ├── analysis/
+│   │   │   │   ├── analysis-display.js
+│   │   │   │   └── pattern-suggestions.js
+│   │   │   └── pattern-browser/
+│   │   │       ├── browser-ui.js
+│   │   │       └── pattern-selector.js
+│   │   ├── drag-drop/
+│   │   │   ├── drag-manager.js
+│   │   │   ├── drop-zones.js
+│   │   │   └── animations.js
+│   │   └── helpers/
+│   │       ├── dom-utils.js 
+│   │       └── ui-state.js
+│   │
+│   ├── data/
+│   │   ├── patterns/
+│   │   │   ├── jazz-patterns.js
+│   │   │   ├── classical-patterns.js
+│   │   │   ├── pop-patterns.js
+│   │   │   ├── blues-patterns.js
+│   │   │   ├── world-patterns.js
+│   │   │   ├── film-patterns.js
+│   │   │   └── pattern-index.js
+│   │   └── instruments/
+│   │       └── instrument-definitions.js
+│   │
+│   └── utils/
+│       ├── logger.js
+│       ├── error-handler.js
+│       └── performance-monitor.js

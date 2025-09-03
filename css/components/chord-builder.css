@@ -1,0 +1,75 @@
+/* Chord Builder Component Styles */
+.chord-builder-container {
+    padding: 20px;
+    background: #f8f9fa;
+    border-radius: 10px;
+    margin-top: 20px;
+}
+
+.chord-builder-container.hidden {
+    display: none;
+}
+
+.chord-builder-section {
+    padding: 15px;
+    background: #f8f9fa;
+    border-radius: 8px;
+    margin-bottom: 15px;
+}
+
+.chord-builder-toggle-header {
+    margin: 20px 0;
+}
+
+.chord-builder-toggle-btn {
+    width: 100%;
+    padding: 15px;
+    background: linear-gradient(135deg, var(--primary), var(--secondary));
+    color: white;
+    border: none;
+    border-radius: 10px;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    font-weight: 600;
+    transition: all 0.2s;
+}
+
+.chord-builder-toggle-btn:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 5px 15px rgba(102, 126, 234, 0.4);
+}
+
+.toggle-icon {
+    transition: transform 0.3s ease;
+}
+
+.chord-builder-toggle-btn.expanded .toggle-icon {
+    transform: rotate(180deg);
+}
+
+.toggle-label {
+    font-size: 1.1em;
+}
+
+.toggle-hint {
+    font-size: 0.9em;
+    opacity: 0.8;
+}
+
+.poly-structure {
+    margin-bottom: 20px;
+    padding: 15px;
+    border: 2px solid #e5e7eb;
+    border-radius: 8px;
+    background: white;
+}
+
+.poly-structure h4 {
+    color: var(--secondary);
+    margin-bottom: 15px;
+    padding-bottom: 8px;
+    border-bottom: 1px solid #e5e7eb;
+}

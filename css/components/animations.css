@@ -1,0 +1,15 @@
+/* Animation Component Styles */
+@keyframes placeholderSlide {
+    0% {
+        opacity: 0;
+        transform: translateX(-20px);
+    }
+    100% {
+        opacity: 1;
+        transform: translateX(0);
+    }
+}
+
+.placeholder-animation {
+    animation: placeholderSlide 0.35s cubic-bezier(0.4, 0, 0.2, 1) forwards;
+}

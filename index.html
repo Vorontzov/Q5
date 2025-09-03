@@ -1,0 +1,636 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Harmonic Style Analyzer - Professional Edition</title>
+    <link rel="stylesheet" href="css/main.css">
+
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>🎵 Harmonic Style Analyzer</h1>
+            <p style="color: #6b7280;">Advanced Chord Progression Analysis & Generation</p>
+        </header>
+
+        <!-- Module 1: Chord Progression Input -->
+        <div class="module">
+            <h2 class="module-title">🎯 Chord Progression Input</h2>
+            
+            <div class="quick-input-area">
+                <label for="quickInput">Quick Input (comma-separated chords):</label>
+                <textarea id="quickInput" placeholder="Enter chords separated by commas (e.g., Cmaj7, Dm7, G7, Cmaj7) or use the chord builder below"></textarea>
+                
+                <div class="input-controls">
+                    <button class="btn btn-primary" onclick="addQuickChords()">Add Chords</button>
+                    <button class="btn btn-danger" onclick="clearQuickInput()">Clear Input</button>
+                </div>
+            </div>
+
+            <!-- Current Sequence Display with Drag and Drop -->
+            <div class="chord-sequence-display">
+                <div class="sequence-label">Current Sequence:</div>
+                <div class="chord-sequence" id="chordSequence">
+                    <span class="empty-sequence">No chords added yet - use Quick Input or Chord Builder below</span>
+                </div>
+                <div class="btn-group">
+                    <button class="btn btn-danger" onclick="clearSequence()">Clear All Chords</button>
+                </div>
+            </div>
+
+            <!-- Chord Builder Toggle -->
+            <div class="chord-builder-toggle-header">
+                <button class="chord-builder-toggle-btn" onclick="toggleChordBuilder()">
+                    <svg class="toggle-icon" id="chordBuilderToggleIcon" width="20" height="20" viewBox="0 0 20 20">
+                        <path d="M6 8l4 4 4-4" stroke="currentColor" stroke-width="2" fill="none" stroke-linecap="round"/>
+                    </svg>
+                    <span class="toggle-label">Chord Builder</span>
+                    <span class="toggle-hint">Click to expand</span>
+                </button>
+            </div>
+
+            <!-- Integrated Chord Builder (Collapsible) -->
+            <div class="chord-builder-container hidden" id="chordBuilderContainer">
+                <div class="tab-container">
+                    <button class="tab active" onclick="switchTab('tertian')">Tertian</button>
+                    <button class="tab" onclick="switchTab('polychord')">Polychord</button>
+                    <button class="tab" onclick="switchTab('nontertian')">Non-Tertian</button>
+                    <button class="tab" onclick="switchTab('custom')">Custom</button>
+                </div>
+
+                <!-- Section I: Tertian Chords -->
+                <div id="tertian" class="tab-content active">
+                    <div class="chord-builder-section">
+                        <div class="form-group">
+                            <label>Root Tone:</label>
+                            <select id="rootNote">
+                                <option value="C">C</option>
+                                <option value="C#">C#</option>
+                                <option value="Db">D♭</option>
+                                <option value="D">D</option>
+                                <option value="D#">D#</option>
+                                <option value="Eb">E♭</option>
+                                <option value="E">E</option>
+                                <option value="E#">E#</option>
+                                <option value="Fb">F♭</option>
+                                <option value="F">F</option>
+                                <option value="F#">F#</option>
+                                <option value="Gb">G♭</option>
+                                <option value="G">G</option>
+                                <option value="G#">G#</option>
+                                <option value="Ab">A♭</option>
+                                <option value="A">A</option>
+                                <option value="A#">A#</option>
+                                <option value="Bb">B♭</option>
+                                <option value="B">B</option>
+                                <option value="B#">B#</option>
+                                <option value="Cb">C♭</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Chord Type:</label>
+                            <select id="chordType">
+                                <option value="major">Major</option>
+                                <option value="minor">Minor</option>
+                                <option value="diminished">Diminished</option>
+                                <option value="augmented">Augmented</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Chord Quality:</label>
+                            <select id="chordQuality">
+                                <option value="triad">Triad</option>
+                                <option value="7">7th</option>
+                                <option value="9">9th</option>
+                                <option value="11">11th</option>
+                                <option value="13">13th</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group hidden" id="seventhTypeGroup">
+                            <label>7th Type:</label>
+                            <select id="seventhType">
+                                <option value="dominant">Dominant 7th</option>
+                                <option value="major">Major 7th</option>
+                                <option value="minor">Minor 7th</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Added Tones:</label>
+                            <div class="checkbox-group">
+                                <div><input type="checkbox" id="add2"> <label for="add2">add2</label></div>
+                                <div><input type="checkbox" id="add4"> <label for="add4">add4</label></div>
+                                <div><input type="checkbox" id="add6"> <label for="add6">add6</label></div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Alterations:</label>
+                            <div class="checkbox-group">
+                                <div><input type="checkbox" id="b5"> <label for="b5">♭5</label></div>
+                                <div><input type="checkbox" id="sharp5"> <label for="sharp5">#5</label></div>
+                                <div><input type="checkbox" id="b9"> <label for="b9">♭9</label></div>
+                                <div><input type="checkbox" id="sharp9"> <label for="sharp9">#9</label></div>
+                                <div><input type="checkbox" id="sharp11"> <label for="sharp11">#11</label></div>
+                                <div><input type="checkbox" id="b13"> <label for="b13">♭13</label></div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Suspended:</label>
+                            <select id="suspended">
+                                <option value="none">None</option>
+                                <option value="sus2">sus2</option>
+                                <option value="sus4">sus4</option>
+                            </select>
+                        </div>
+
+                        <div class="checkbox-group">
+                            <input type="checkbox" id="useSlashBass">
+                            <label for="useSlashBass">Use Slash Bass</label>
+                        </div>
+
+                        <div class="form-group hidden" id="slashBassGroup">
+                            <label>Bass Note:</label>
+                            <select id="slashBass">
+                                <option value="C">C</option>
+                                <option value="C#">C#</option>
+                                <option value="Db">D♭</option>
+                                <option value="D">D</option>
+                                <option value="D#">D#</option>
+                                <option value="Eb">E♭</option>
+                                <option value="E">E</option>
+                                <option value="E#">E#</option>
+                                <option value="Fb">F♭</option>
+                                <option value="F">F</option>
+                                <option value="F#">F#</option>
+                                <option value="Gb">G♭</option>
+                                <option value="G">G</option>
+                                <option value="G#">G#</option>
+                                <option value="Ab">A♭</option>
+                                <option value="A">A</option>
+                                <option value="A#">A#</option>
+                                <option value="Bb">B♭</option>
+                                <option value="B">B</option>
+                                <option value="B#">B#</option>
+                                <option value="Cb">C♭</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section II: Polychord -->
+                <div id="polychord" class="tab-content">
+                    <!-- Lower Structure -->
+                    <div class="poly-structure">
+                        <h4>Lower Structure</h4>
+                        <div class="form-group">
+                            <label>Root Tone:</label>
+                            <select id="polyLowerRoot">
+                                <option value="C">C</option>
+                                <option value="C#">C#</option>
+                                <option value="Db">D♭</option>
+                                <option value="D">D</option>
+                                <option value="D#">D#</option>
+                                <option value="Eb">E♭</option>
+                                <option value="E">E</option>
+                                <option value="E#">E#</option>
+                                <option value="Fb">F♭</option>
+                                <option value="F">F</option>
+                                <option value="F#">F#</option>
+                                <option value="Gb">G♭</option>
+                                <option value="G">G</option>
+                                <option value="G#">G#</option>
+                                <option value="Ab">A♭</option>
+                                <option value="A">A</option>
+                                <option value="A#">A#</option>
+                                <option value="Bb">B♭</option>
+                                <option value="B">B</option>
+                                <option value="B#">B#</option>
+                                <option value="Cb">C♭</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Chord Type:</label>
+                            <select id="polyLowerType">
+                                <option value="major">Major</option>
+                                <option value="minor">Minor</option>
+                                <option value="diminished">Diminished</option>
+                                <option value="augmented">Augmented</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Chord Quality:</label>
+                            <select id="polyLowerQuality">
+                                <option value="triad">Triad</option>
+                                <option value="7">7th</option>
+                                <option value="9">9th</option>
+                                <option value="11">11th</option>
+                                <option value="13">13th</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group hidden" id="polyLowerSeventhTypeGroup">
+                            <label>7th Type:</label>
+                            <select id="polyLowerSeventhType">
+                                <option value="dominant">Dominant 7th</option>
+                                <option value="major">Major 7th</option>
+                                <option value="minor">Minor 7th</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Added Tones:</label>
+                            <div class="checkbox-group">
+                                <div><input type="checkbox" id="polyLowerAdd2"> <label for="polyLowerAdd2">add2</label></div>
+                                <div><input type="checkbox" id="polyLowerAdd4"> <label for="polyLowerAdd4">add4</label></div>
+                                <div><input type="checkbox" id="polyLowerAdd6"> <label for="polyLowerAdd6">add6</label></div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Alterations:</label>
+                            <div class="checkbox-group">
+                                <div><input type="checkbox" id="polyLowerB5"> <label for="polyLowerB5">♭5</label></div>
+                                <div><input type="checkbox" id="polyLowerSharp5"> <label for="polyLowerSharp5">#5</label></div>
+                                <div><input type="checkbox" id="polyLowerB9"> <label for="polyLowerB9">♭9</label></div>
+                                <div><input type="checkbox" id="polyLowerSharp9"> <label for="polyLowerSharp9">#9</label></div>
+                                <div><input type="checkbox" id="polyLowerSharp11"> <label for="polyLowerSharp11">#11</label></div>
+                                <div><input type="checkbox" id="polyLowerB13"> <label for="polyLowerB13">♭13</label></div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Suspended:</label>
+                            <select id="polyLowerSus">
+                                <option value="none">None</option>
+                                <option value="sus2">sus2</option>
+                                <option value="sus4">sus4</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Upper Structure -->
+                    <div class="poly-structure">
+                        <h4>Upper Structure</h4>
+                        <div class="form-group">
+                            <label>Root Tone:</label>
+                            <select id="polyUpperRoot">
+                                <option value="C">C</option>
+                                <option value="C#">C#</option>
+                                <option value="Db">D♭</option>
+                                <option value="D">D</option>
+                                <option value="D#">D#</option>
+                                <option value="Eb">E♭</option>
+                                <option value="E">E</option>
+                                <option value="E#">E#</option>
+                                <option value="Fb">F♭</option>
+                                <option value="F">F</option>
+                                <option value="F#">F#</option>
+                                <option value="Gb">G♭</option>
+                                <option value="G">G</option>
+                                <option value="G#">G#</option>
+                                <option value="Ab">A♭</option>
+                                <option value="A">A</option>
+                                <option value="A#">A#</option>
+                                <option value="Bb">B♭</option>
+                                <option value="B">B</option>
+                                <option value="B#">B#</option>
+                                <option value="Cb">C♭</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Chord Type:</label>
+                            <select id="polyUpperType">
+                                <option value="major">Major</option>
+                                <option value="minor">Minor</option>
+                                <option value="diminished">Diminished</option>
+                                <option value="augmented">Augmented</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Chord Quality:</label>
+                            <select id="polyUpperQuality">
+                                <option value="triad">Triad</option>
+                                <option value="7">7th</option>
+                                <option value="9">9th</option>
+                                <option value="11">11th</option>
+                                <option value="13">13th</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group hidden" id="polyUpperSeventhTypeGroup">
+                            <label>7th Type:</label>
+                            <select id="polyUpperSeventhType">
+                                <option value="dominant">Dominant 7th</option>
+                                <option value="major">Major 7th</option>
+                                <option value="minor">Minor 7th</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Added Tones:</label>
+                            <div class="checkbox-group">
+                                <div><input type="checkbox" id="polyUpperAdd2"> <label for="polyUpperAdd2">add2</label></div>
+                                <div><input type="checkbox" id="polyUpperAdd4"> <label for="polyUpperAdd4">add4</label></div>
+                                <div><input type="checkbox" id="polyUpperAdd6"> <label for="polyUpperAdd6">add6</label></div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Alterations:</label>
+                            <div class="checkbox-group">
+                                <div><input type="checkbox" id="polyUpperB5"> <label for="polyUpperB5">♭5</label></div>
+                                <div><input type="checkbox" id="polyUpperSharp5"> <label for="polyUpperSharp5">#5</label></div>
+                                <div><input type="checkbox" id="polyUpperB9"> <label for="polyUpperB9">♭9</label></div>
+                                <div><input type="checkbox" id="polyUpperSharp9"> <label for="polyUpperSharp9">#9</label></div>
+                                <div><input type="checkbox" id="polyUpperSharp11"> <label for="polyUpperSharp11">#11</label></div>
+                                <div><input type="checkbox" id="polyUpperB13"> <label for="polyUpperB13">♭13</label></div>
+                            </div>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Suspended:</label>
+                            <select id="polyUpperSus">
+                                <option value="none">None</option>
+                                <option value="sus2">sus2</option>
+                                <option value="sus4">sus4</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section III: Non-Tertian -->
+                <div id="nontertian" class="tab-content">
+                    <div class="chord-builder-section">
+                        <div class="form-group">
+                            <label>Root Tone:</label>
+                            <select id="nontertianRoot">
+                                <option value="C">C</option>
+                                <option value="C#">C#</option>
+                                <option value="Db">D♭</option>
+                                <option value="D">D</option>
+                                <option value="D#">D#</option>
+                                <option value="Eb">E♭</option>
+                                <option value="E">E</option>
+                                <option value="E#">E#</option>
+                                <option value="Fb">F♭</option>
+                                <option value="F">F</option>
+                                <option value="F#">F#</option>
+                                <option value="Gb">G♭</option>
+                                <option value="G">G</option>
+                                <option value="G#">G#</option>
+                                <option value="Ab">A♭</option>
+                                <option value="A">A</option>
+                                <option value="A#">A#</option>
+                                <option value="Bb">B♭</option>
+                                <option value="B">B</option>
+                                <option value="B#">B#</option>
+                                <option value="Cb">C♭</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Type:</label>
+                            <select id="nontertianType">
+                                <option value="secundal-minor">Secundal Minor</option>
+                                <option value="secundal-major">Secundal Major</option>
+                                <option value="quartal">Quartal</option>
+                                <option value="quintal">Quintal</option>
+                                <option value="septimal-minor">Septimal Minor</option>
+                                <option value="septimal-major">Septimal Major</option>
+                            </select>
+                        </div>
+
+                        <div class="form-group">
+                            <label>Number of Tones:</label>
+                            <select id="nontertianTones">
+                                <option value="3">3</option>
+                                <option value="4">4</option>
+                                <option value="5">5</option>
+                                <option value="6">6</option>
+                                <option value="7">7</option>
+                            </select>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Section IV: Custom Builder -->
+                <div id="custom" class="tab-content">
+                    <div class="chord-builder-section">
+                        <h3 class="section-header">Build Custom Chord</h3>
+                        <div id="customNotes">
+                            <div class="custom-note-row">
+                                <select class="custom-note">
+                                    <option value="">--</option>
+                                    <option value="C">C</option>
+                                    <option value="C#">C#</option>
+                                    <option value="Db">D♭</option>
+                                    <option value="D">D</option>
+                                    <option value="D#">D#</option>
+                                    <option value="Eb">E♭</option>
+                                    <option value="E">E</option>
+                                    <option value="E#">E#</option>
+                                    <option value="Fb">F♭</option>
+                                    <option value="F">F</option>
+                                    <option value="F#">F#</option>
+                                    <option value="Gb">G♭</option>
+                                    <option value="G">G</option>
+                                    <option value="G#">G#</option>
+                                    <option value="Ab">A♭</option>
+                                    <option value="A">A</option>
+                                    <option value="A#">A#</option>
+                                    <option value="Bb">B♭</option>
+                                    <option value="B">B</option>
+                                    <option value="B#">B#</option>
+                                    <option value="Cb">C♭</option>
+                                </select>
+                            </div>
+                        </div>
+                        <button class="btn btn-primary" onclick="addCustomNote()">+ Add Note</button>
+                    </div>
+                </div>
+
+                <div class="chord-display">
+                    <div class="chord-name" id="builtChordName">--</div>
+                    <div class="chord-notes" id="builtChordNotes">Build a chord and click "Add to Sequence"</div>
+                </div>
+
+                <div class="btn-group">
+                    <button class="btn btn-primary" onclick="buildChord()">Build Chord</button>
+                    <button class="btn btn-success" onclick="addToSequence()">Add to Sequence</button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Module 2: Analysis -->
+        <div class="module">
+            <h2 class="module-title">📊 Analysis</h2>
+            
+            <button class="btn btn-primary" onclick="analyzeSequence()">Analyze Progression</button>
+            
+            <div id="analysisResults" class="hidden">
+                <div class="analysis-grid" id="analysisGrid"></div>
+            </div>
+        </div>
+
+        <!-- Module 3: Generation -->
+        <div class="module">
+            <h2 class="module-title">✨ Generation</h2>
+            
+            <div class="form-group">
+                <label>Sequence Length:</label>
+                <input type="number" id="genLength" value="8" min="4" max="32">
+            </div>
+            
+            <div class="form-group">
+                <label>Number of Sequences to Generate:</label>
+                <input type="number" id="genCount" value="3" min="1" max="10">
+            </div>
+            
+            <button class="btn btn-success" onclick="generateSequences()">Generate New Sequences</button>
+            
+            <div id="generatedSequences" class="hidden">
+                <div id="generatedList"></div>
+            </div>
+        </div>
+        
+        <!-- Audio Module will be inserted here by JavaScript -->
+    </div>
+
+    <!-- NO TONE.JS - Using WebAudioFont and AudioWorklet instead -->
+    
+    <!-- REFACTORED ARCHITECTURE - New modular system -->
+    <script type="module" src="js/app.js"></script>
+    
+    <!-- Legacy modules for backward compatibility -->
+    <script src="js/modules/pattern-database.js"></script>
+    <script src="js/utils/music-theory.js"></script>
+    <script src="js/modules/harmonic-analysis.js"></script>
+    <script src="js/modules/pattern-browser.js"></script>
+    <script src="js/modules/drag-drop.js"></script>
+    <script src="js/modules/chord-builder.js"></script>
+    <script src="js/modules/chord-sequence.js"></script>
+    <script src="js/modules/ui-controls.js"></script>
+    <script src="js/modules/diagnostic-panel.js"></script>
+    
+    <!-- Load NEW Audio modules - THESE ARE CRITICAL -->
+    <script src="js/modules/audio-engine.js"></script>
+    <script src="js/modules/audio-ui.js"></script>
+    
+    <!-- Main application -->
+    <script src="js/main.js"></script>
+    
+    <!-- Add the toggle function for chord builder -->
+    <script>
+        let chordBuilderExpanded = false;
+        
+        function toggleChordBuilder() {
+            chordBuilderExpanded = !chordBuilderExpanded;
+            const container = document.getElementById('chordBuilderContainer');
+            const toggleIcon = document.getElementById('chordBuilderToggleIcon');
+            const toggleBtn = document.querySelector('.chord-builder-toggle-btn');
+            const toggleHint = document.querySelector('.chord-builder-toggle-btn .toggle-hint');
+            
+            if (chordBuilderExpanded) {
+                container.classList.remove('hidden');
+                toggleIcon.style.transform = 'rotate(180deg)';
+                toggleBtn.classList.add('expanded');
+                if (toggleHint) toggleHint.textContent = 'Click to collapse';
+            } else {
+                container.classList.add('hidden');
+                toggleIcon.style.transform = 'rotate(0deg)';
+                toggleBtn.classList.remove('expanded');
+                if (toggleHint) toggleHint.textContent = 'Click to expand';
+            }
+        }
+        
+        // Add styles for chord builder toggle button when DOM is ready
+        document.addEventListener('DOMContentLoaded', function() {
+            const style = document.createElement('style');
+            style.textContent = `
+                .chord-builder-toggle-header {
+                    margin: 20px 0;
+                    border-top: 1px solid rgba(102, 126, 234, 0.2);
+                    padding-top: 20px;
+                    display: flex;
+                    justify-content: center;
+                }
+                
+                .chord-builder-toggle-btn {
+                    display: flex;
+                    align-items: center;
+                    gap: 12px;
+                    padding: 12px 20px;
+                    background: linear-gradient(135deg, rgba(102, 126, 234, 0.1), rgba(118, 75, 162, 0.1));
+                    border: 2px solid #667eea;
+                    border-radius: 12px;
+                    cursor: pointer;
+                    transition: all 0.3s ease;
+                    width: auto;
+                    max-width: 300px;
+                    font-weight: 600;
+                    font-size: 14px;
+                    font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif;
+                    color: #667eea;
+                    position: relative;
+                    overflow: hidden;
+                }
+                
+                .chord-builder-toggle-btn:hover {
+                    background: linear-gradient(135deg, rgba(102, 126, 234, 0.2), rgba(118, 75, 162, 0.2));
+                    transform: translateY(-2px);
+                    box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+                }
+                
+                .chord-builder-toggle-btn.expanded {
+                    background: linear-gradient(135deg, #667eea, #764ba2);
+                    color: white;
+                    border-color: #667eea;
+                }
+                
+                .chord-builder-toggle-btn .toggle-icon {
+                    transition: transform 0.3s ease;
+                    flex-shrink: 0;
+                }
+                
+                .chord-builder-toggle-btn .toggle-label {
+                    font-size: 14px;
+                    flex-grow: 1;
+                }
+                
+                .chord-builder-toggle-btn .toggle-hint {
+                    font-size: 11px;
+                    opacity: 0.7;
+                    font-weight: 400;
+                    font-style: italic;
+                }
+                
+                .chord-builder-toggle-btn::before {
+                    content: '';
+                    position: absolute;
+                    top: 0;
+                    left: -100%;
+                    width: 100%;
+                    height: 100%;
+                    background: linear-gradient(90deg, transparent, rgba(255,255,255,0.2), transparent);
+                    transition: left 0.5s;
+                }
+                
+                .chord-builder-toggle-btn:hover::before {
+                    left: 100%;
+                }
+            `;
+            document.head.appendChild(style);
+        });
+    </script>
+</body>
+</html>
